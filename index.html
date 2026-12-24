@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dfeaff">
+<title>A Little Christmas World for Pixuu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#34415f;--muted:#71809f;--blue:#b9d8f7;--lav:#d8ccf5;--glass:rgba(255,255,255,.66);--line:rgba(255,255,255,.8)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:linear-gradient(155deg,#eaf5ff 0%,#e9e3fb 48%,#f8efff 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 10%,#fff 0,transparent 35%),radial-gradient(ellipse at 90% 45%,rgba(255,255,255,.8),transparent 30%)}
+a{color:inherit}.snow{position:fixed;top:-15px;color:white;text-shadow:0 0 8px #fff;pointer-events:none;z-index:5;animation:fall linear infinite;opacity:.85}@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+.twinkle{position:fixed;color:#fff;pointer-events:none;animation:twinkle 2.5s ease-in-out infinite alternate;z-index:0}@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+header{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 28px));padding:10px 16px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.58);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 30px #8799bf20}
+.brand{font-weight:700;letter-spacing:.02em;color:#596987}.brand span{color:#a28bcf}nav{display:flex;gap:17px;font-size:.82rem}nav a{text-decoration:none;color:#687795}nav a:hover{color:#9a80cc}
+main{position:relative;z-index:1}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:115px 20px 65px;position:relative}.hero-inner{max-width:760px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:#8d82b8;font-weight:700}.hero h1,.section-title{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:-.035em}.hero h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1.04;margin:17px 0;color:#526585}.hero p{font-size:1.04rem;color:#7785a1;margin:0 auto 28px;max-width:520px}
+.gift-wrap{width:190px;height:190px;margin:28px auto 18px;display:grid;place-items:center;position:relative;cursor:pointer;filter:drop-shadow(0 17px 18px #687fa52b);transition:transform .25s}.gift-wrap:hover{transform:translateY(-7px) rotate(-2deg)}.gift{width:130px;height:105px;position:relative;background:linear-gradient(135deg,#a9c9f1,#b8a9e7);border-radius:10px 10px 15px 15px;top:18px}.gift:before{content:"";position:absolute;left:0;right:0;top:-25px;height:28px;border-radius:8px;background:linear-gradient(135deg,#c7def9,#c8b9ee)}.gift:after{content:"";position:absolute;left:55px;top:-25px;width:20px;height:130px;background:#f9f5ff;opacity:.9}.ribbon{position:absolute;z-index:2;top:-53px;left:42px;width:46px;height:30px;border:8px solid #f8f4ff;border-radius:50% 50% 0 50%;transform:rotate(-20deg)}.ribbon:after{content:"";position:absolute;width:46px;height:30px;border:8px solid #f8f4ff;border-radius:50% 50% 50% 0;left:24px;top:-8px;transform:rotate(38deg)}.gift-bow{position:absolute;z-index:3;top:-36px;left:62px;width:13px;height:24px;background:#f8f4ff;border-radius:8px}.gift-lid{position:absolute;z-index:4;left:-8px;top:-34px;width:146px;height:31px;border-radius:8px;background:linear-gradient(120deg,#d4e7ff,#d4c7f4);transition:transform .8s cubic-bezier(.2,.8,.2,1)}.gift.open .gift-lid{transform:translate(35px,-55px) rotate(18deg)}.gift.open{animation:pop .6s ease}@keyframes pop{50%{transform:scale(1.08)}}
+.tap{font-size:.8rem;color:#8b91ad}.welcome{max-width:560px;margin:18px auto 0;padding:20px 22px;border:1px solid white;background:rgba(255,255,255,.72);border-radius:22px;box-shadow:0 15px 40px #8194bd20;opacity:0;transform:translateY(12px);transition:.6s;display:none}.welcome.show{display:block;opacity:1;transform:translateY(0)}.welcome h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin:0 0 8px}.welcome p{margin:0;font-size:.94rem}
+section{padding:92px 20px;scroll-margin-top:75px}.container{width:min(1040px,100%);margin:auto}.section-head{text-align:center;margin:0 auto 36px;max-width:650px}.section-title{font-size:clamp(2.1rem,5vw,3.4rem);margin:8px 0 12px;color:#536585}.section-head p{color:var(--muted);line-height:1.7;margin:0}.glass{background:var(--glass);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 18px 45px #8395bd1c;border-radius:26px}
+.appreciation{padding:clamp(24px,5vw,46px);text-align:center;max-width:850px;margin:auto}.appreciation .intro{font-family:'Playfair Display',serif;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.65;color:#5b6987}.compliments{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:26px}.compliment{padding:18px 14px;border-radius:18px;background:#ffffff9c;color:#687796;font-size:.91rem;line-height:1.5}.compliment b{display:block;color:#7d70aa;font-size:1.3rem;margin-bottom:7px}
+.faves{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.fave{min-height:235px;padding:25px;position:relative;overflow:hidden;transition:transform .25s;cursor:pointer}.fave:hover{transform:translateY(-5px)}.fave .emoji{font-size:2.2rem}.fave h3{font-family:'Playfair Display',serif;font-size:1.65rem;margin:12px 0 7px}.fave p{color:#73809c;line-height:1.6;max-width:330px;margin:0}.fave .decor{position:absolute;font-size:5.5rem;right:14px;bottom:-8px;opacity:.16;transform:rotate(-12deg)}.fave:nth-child(1){background:linear-gradient(135deg,#e5f7ffdd,#c9e4f5dd)}.fave:nth-child(2){background:linear-gradient(135deg,#f0edffdd,#d9d5f6dd)}.fave:nth-child(3){background:linear-gradient(135deg,#f4edffdd,#e5ddf7dd)}.fave:nth-child(4){background:linear-gradient(135deg,#fff1f8dd,#e8e3ffdd)}
+.detail{display:none;margin-top:18px;padding:22px;border-radius:20px;background:#ffffffa8;border:1px solid white;animation:fade .35s}.detail.show{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.detail h4{margin:0 0 8px;font-family:'Playfair Display',serif;font-size:1.3rem}.detail p{margin:0;color:#75819d;line-height:1.65}.pill-link,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:30px;padding:12px 20px;background:linear-gradient(110deg,#a9c9ee,#c8b8eb);color:#fff;text-decoration:none;font:600 .9rem 'DM Sans';box-shadow:0 8px 20px #9c9ccf30;cursor:pointer;transition:.2s}.pill-link{margin-top:14px}.btn:hover,.pill-link:hover{transform:translateY(-2px);filter:saturate(1.12)}
+.friendship{padding:clamp(25px,5vw,48px);max-width:850px;margin:auto;text-align:center}.friendship p{font-family:'Playfair Display',serif;font-size:clamp(1.12rem,2.7vw,1.45rem);line-height:1.9;color:#647391}.friendship .signature{font:600 .9rem 'DM Sans';color:#9a89c7}
+.surprises{display:grid;grid-template-columns:1fr 1fr;gap:18px}.surprise-card{padding:25px;text-align:center;min-height:240px}.surprise-card h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin:6px 0 8px}.surprise-card p{color:#7885a0;line-height:1.6}.star-field{display:flex;justify-content:center;gap:13px;margin:22px 0}.star{border:0;background:none;font-size:2rem;cursor:pointer;color:#d5b96f;filter:drop-shadow(0 3px 5px #d7c68b55);transition:.2s}.star:hover{transform:scale(1.3) rotate(12deg)}.reveal{min-height:42px;color:#8574b5;font-weight:600}
+.globe{width:116px;height:116px;border-radius:50%;margin:15px auto 12px;background:radial-gradient(circle at 35% 25%,#fff 0 5%,#dff3ff 6% 28%,#b9d5f1 60%,#a9bde4 100%);border:7px solid #fff;box-shadow:inset -10px -12px 20px #738cb433,0 8px 20px #8798bc33;position:relative;cursor:pointer;overflow:hidden}.globe:before{content:"✦  ·  ❄  ·  ✧";position:absolute;inset:28px 0;color:#fff;font-size:1.2rem;animation:glitter 3s linear infinite}.globe:after{content:"";position:absolute;bottom:15px;left:22px;width:60px;height:18px;background:#fff;border-radius:50% 50% 0 0;opacity:.8}.globe.shake{animation:shake .55s ease}@keyframes shake{25%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-7deg)}}
+.hidden-wish{display:none;padding:15px;margin-top:12px;border-radius:15px;background:#f5f1ff;color:#7d70aa;line-height:1.6}.hidden-wish.show{display:block;animation:fade .4s}
+.final{padding:105px 20px 115px;text-align:center;background:linear-gradient(180deg,transparent,#ffffff6b)}.final-card{max-width:760px;margin:auto;padding:clamp(28px,6vw,55px)}.final h2{font:600 clamp(2.4rem,6vw,4.3rem) 'Playfair Display',serif;color:#596b8c;margin:0 0 18px}.final p{font-size:1.04rem;line-height:1.9;color:#73809c}.final .snowflake{font-size:2.4rem}.footer{padding:22px;text-align:center;font-size:.78rem;color:#929bb1}
+@media(max-width:650px){header{top:8px;padding:9px 13px}.brand{font-size:.9rem}nav{gap:10px;font-size:.72rem}nav a:nth-child(2){display:none}.hero{padding-top:100px}.compliments{grid-template-columns:1fr 1fr}.faves,.surprises{grid-template-columns:1fr}.fave{min-height:190px}section{padding:72px 17px}.section-head{margin-bottom:26px}}
+@media(max-width:380px){nav{gap:7px;font-size:.68rem}.brand{font-size:.82rem}.compliments{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ little world <span>for Pixuu</span></div><nav><a href="#about">About</a><a href="#favourites">Her things</a><a href="#friendship">Friendship</a><a href="#surprises">Surprises</a></nav></header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">❄ a tiny winter wonderland ❄</div>
+  <h1>A Little Christmas<br>World for Pixuu</h1>
+  <p>A little surprise for one of my favourite people.</p>
+  <div class="gift-wrap" id="giftButton" role="button" tabindex="0" aria-label="Open your Christmas present">
+   <div class="gift" id="gift"><div class="gift-lid"></div><div class="ribbon"></div><div class="gift-bow"></div></div>
+  </div>
+  <div class="tap" id="tapText">tap the present to unwrap a little surprise ✨</div>
+  <div class="welcome" id="welcome"><h3>Surprise, Pixuu! ♡</h3><p>Welcome to your own little Christmas corner — made with lots of appreciation, a sprinkle of snow, and all the soft, happy things you love.</p></div>
+  <div style="margin-top:28px"><a class="pill-link" href="#about">Wander into your world ↓</a></div>
+ </div>
+</section>
+<section id="about"><div class="container">
+ <div class="section-head"><div class="eyebrow">a little reminder</div><h2 class="section-title">A Little Something About You</h2><p>Some things deserve to be said out loud, even when they seem obvious.</p></div>
+ <div class="glass appreciation"><div class="intro">You're the kind of person people can feel comfortable around — someone who listens, understands, and makes a conversation feel a little brighter.</div>
+ <div class="compliments">
+  <div class="compliment"><b>♡</b>Trustworthy and someone people can count on.</div>
+  <div class="compliment"><b>☁</b>Caring, thoughtful, and understanding.</div>
+  <div class="compliment"><b>✧</b>You make people feel at ease.</div>
+  <div class="compliment"><b>❄</b>A genuinely wonderful friend.</div>
+  <div class="compliment"><b>☆</b>Someone who deserves to be appreciated.</div>
+  <div class="compliment"><b>♫</b>Your presence makes conversations better.</div>
+ </div></div>
+</div></section>
+<section id="favourites"><div class="container">
+ <div class="section-head"><div class="eyebrow">little things that feel like you</div><h2 class="section-title">Your Kind of Wonderland</h2><p>Tap a card to open its little corner of this Christmas world.</p></div>
+ <div class="faves">
+  <article class="glass fave" data-detail="beach"><div class="emoji">🌊</div><h3>Beach Days</h3><p>Peaceful ocean views, golden sunsets and the sound of waves.</p><div class="decor">☼</div></article>
+  <article class="glass fave" data-detail="snow"><div class="emoji">❄️</div><h3>Snowy Dreams</h3><p>Snow-covered mountains, quiet winter scenery and soft snowfall.</p><div class="decor">❄</div></article>
+  <article class="glass fave" data-detail="music"><div class="emoji">🎧</div><h3>CAS Afterglow</h3><p>A dreamy little corner for Cigarettes After Sex and late-night melodies.</p><div class="decor">♫</div></article>
+  <article class="glass fave" data-detail="pixie"><div class="emoji">✨</div><h3>Pixuu & Pixiee</h3><p>A whole little constellation dedicated to your many cute names.</p><div class="decor">✧</div></article>
+ </div>
+ <div class="detail glass" id="detail-beach"><h4>Somewhere by the sea 🌅</h4><p>Imagine a quiet shore, pastel skies melting into the ocean, and absolutely nowhere you need to be. Just waves, a sunset, and a peaceful moment.</p></div>
+ <div class="detail glass" id="detail-snow"><h4>A soft little snowfall ❄️</h4><p>Picture a peaceful snowy landscape, tiny flakes drifting through the air, and the kind of calm that makes you want to pause and take it all in.</p></div>
+ <div class="detail glass" id="detail-music"><h4>Press play on the dreamy vibes ♡</h4><p>A little space for your favourite CAS song or playlist. Replace the link below with the Spotify link you want to share.</p><a class="pill-link" href="https://open.spotify.com/track/2xGjfbXZnI8uQDhukoQURQ?si=d2fe465e39574b54" target="_blank" rel="noopener">Open Spotify ↗</a></div>
+ <div class="detail glass" id="detail-pixie"><h4>Pixuu. Pixiee. Luna. ✨</h4><p>Three names, one lovely human. This corner is sprinkled with little stars, soft colours, and a tiny bit of Christmas magic — just because you deserve it.</p></div>
+</div></section>
+<section id="friendship"><div class="container">
+ <div class="section-head"><div class="eyebrow">across screens, still special</div><h2 class="section-title">A Little Appreciation for My Online Best Friend</h2></div>
+ <div class="glass friendship"><p>Even though our friendship exists through a screen, it never makes it any less meaningful. You're someone I trust fully — someone I can talk to about anything, without having to overthink my words or pretend to be someone I'm not. I'm genuinely grateful that I have a friend I can be this open with. And honestly, our COD sessions are their own little tradition: whether it's afternoon or another late-night lobby, playing together is always something to look forward to. From random conversations to our everyday games, I'm glad we get to share these little moments. Your friendship means a lot to me, Pixuu, and I hope you never forget how appreciated you are.</p><div class="signature">from your usual COD teammate · made with appreciation ♡</div></div>
+</div></section>
+<section id="surprises"><div class="container">
+ <div class="section-head"><div class="eyebrow">psst... there's more</div><h2 class="section-title">Tiny Christmas Surprises</h2><p>A few little things are hidden around this winter wonderland.</p></div>
+ <div class="surprises">
+  <div class="glass surprise-card"><div style="font-size:2rem">⭐</div><h3>Pick a little star</h3><p>Each star has a tiny reminder waiting for you.</p><div class="star-field"><button class="star" aria-label="Reveal star one">★</button><button class="star" aria-label="Reveal star two">★</button><button class="star" aria-label="Reveal star three">★</button><button class="star" aria-label="Reveal star four">★</button></div><div class="reveal" id="starReveal" aria-live="polite">Choose any star ✨</div></div>
+  <div class="glass surprise-card"><div style="font-size:2rem">🔮</div><h3>A pocket snow globe</h3><p>Tap the globe and let a little winter magic swirl around.</p><div class="globe" id="globe" role="button" tabindex="0" aria-label="Shake the snow globe"></div><div class="reveal" id="globeText">A tiny world, just for you.</div></div>
+  <div class="glass surprise-card"><div style="font-size:2rem">🎄</div><h3>A hidden Christmas wish</h3><p>There's a wish tucked away in this little corner.</p><button class="btn" id="wishButton">Find your wish</button><div class="hidden-wish" id="wish">May the coming days bring you calm mornings, lovely surprises, kind people, and plenty of reasons to smile. ♡</div></div>
+  <div class="glass surprise-card"><div style="font-size:2rem">💌</div><h3>One last little thing</h3><p>You've reached the end, but there's one more message waiting.</p><button class="btn" id="finalButton">Open the final surprise</button><div class="hidden-wish" id="finalReveal">In case you ever forget: you are appreciated, your friendship matters, and the world is a little nicer with people like you in it. Keep shining, Pixuu. ✨</div></div>
+ </div>
+</div></section>
+<section class="final" id="ending"><div class="glass final-card"><div class="snowflake">❄️</div><h2>Merry Christmas, Pixuu!</h2><p>I hope your Christmas is filled with happiness, peaceful moments, beautiful music, warm memories and everything that makes you smile.<br><br>Never forget how wonderful you are. Keep being you.</p><div style="font-size:1.5rem;margin-top:18px">♡ ✧ ❄ ✧ ♡</div></div></section>
+</main>
+<div class="footer">made of snowflakes, starlight & friendship · for Pixuu / Pixiee / Luna</div>
+<script>
+const $=s=>document.querySelector(s);
+function openGift(){if($('#gift').classList.contains('open'))return;$('#gift').classList.add('open');$('#welcome').classList.add('show');$('#tapText').textContent='a little Christmas magic, just for you ♡';}
+$('#giftButton').addEventListener('click',openGift);$('#giftButton').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}});
+document.querySelectorAll('.fave').forEach(card=>card.addEventListener('click',()=>{document.querySelectorAll('.detail').forEach(d=>d.classList.remove('show'));$('#detail-'+card.dataset.detail).classList.add('show');$('#detail-'+card.dataset.detail).scrollIntoView({behavior:'smooth',block:'nearest'});}));
+const starMessages=['You make people feel seen and heard. ♡','Your kindness is one of your loveliest qualities.','You deserve all the good things coming your way. ✨','Never underestimate how much a thoughtful friend matters.'];
+document.querySelectorAll('.star').forEach((star,i)=>star.addEventListener('click',()=>{$('#starReveal').textContent=starMessages[i];star.textContent='✦';}));
+function shakeGlobe(){const g=$('#globe');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');$('#globeText').textContent='A little sparkle for your day — keep being wonderfully you! ❄';}
+$('#globe').addEventListener('click',shakeGlobe);$('#globe').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shakeGlobe();}});
+$('#wishButton').addEventListener('click',()=>{$('#wish').classList.toggle('show');$('#wishButton').textContent=$('#wish').classList.contains('show')?'Hide your wish':'Find your wish';});
+$('#finalButton').addEventListener('click',()=>{$('#finalReveal').classList.toggle('show');$('#finalButton').textContent=$('#finalReveal').classList.contains('show')?'Close surprise':'Open the final surprise';});
+for(let i=0;i<28;i++){const s=document.createElement('div');s.className='snow';s.textContent=Math.random()>.5?'❄':'·';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*15)+'px';s.style.animationDuration=(9+Math.random()*15)+'s';s.style.animationDelay=(-Math.random()*20)+'s';document.body.appendChild(s);}
+for(let i=0;i<14;i++){const t=document.createElement('div');t.className='twinkle';t.textContent='✦';t.style.left=Math.random()*100+'vw';t.style.top=Math.random()*100+'vh';t.style.fontSize=(7+Math.random()*12)+'px';t.style.animationDelay=Math.random()*3+'s';document.body.appendChild(t);}
+</script>
+</body>
+</html>
